@@ -2,24 +2,23 @@
 # wm independent hotkeys
 #
 
-# print screen flameshot
 Print
-    flameshot gui
+  flameshot gui
 
+super + n
+  thunar
 # terminal emulator
 super + Return
-	kitty
+	kitty ~
 
 # program launcher
 super + d
-    .config/rofi/launchers/misc/launcher.sh
+	./.config/rofi/bin/launcher_misc
 
 # make sxhkd reload its configuration files:
 super + Escape
 	pkill -USR1 -x sxhkd
 
-super + n
-    thunar
 #
 # bspwm hotkeys
 #
