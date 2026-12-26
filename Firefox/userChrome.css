@@ -18,3 +18,66 @@
 #TabsToolbar { padding-left: 0 !important; }
 .titlebar-spacer[type="pre-tabs"],
 .titlebar-spacer[type="post-tabs"] { display: none !important; }
+
+#sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] #sidebar-header {
+  display: none;
+}
+
+/* Bookmarks toolbar: more breathing room around the bar */
+#PersonalToolbar {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+  padding-left: 5px !important;
+  padding-right: 5px !important;
+}
+
+/* A little more space between bookmark items */
+#PlacesToolbarItems > .bookmark-item {
+  padding-inline: 6px !important;
+}
+
+/* Center bookmarks; "safe" keeps the first ones visible on overflow */
+#PlacesToolbarItems {
+  justify-content: safe center !important;
+}
+
+/* Frosted-glass bookmarks bar (macOS) */
+@media (-moz-platform: macos) {
+  :root, body, #navigator-toolbox {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  /* Tabs: a bit more solid than the bar behind them */
+  .tab-background {
+    background-color: rgb(255 255 255 / 0.08) !important;
+  }
+
+  .tab-background:is([selected], [multiselected]) {
+    background-color: rgb(255 255 255 / 0.2) !important;
+  }
+
+  #nav-bar, #PersonalToolbar, #TabsToolbar {
+    position: relative;
+    isolation: isolate;
+    /* Lower percentage = more see-through */
+    background-color: transparent !important;
+  }
+
+  /* macOS sidebar material: more see-through than the titlebar one */
+  /* Higher = darker tab bar */
+  #TabsToolbar {
+    background-color: rgb(0 0 0 / 0.2) !important;
+    /* Shadow cast by the toolbars above */
+    box-shadow: inset 0 8px 12px -8px rgb(0 0 0 / 0.3) !important;
+  }
+
+  #nav-bar::before, #PersonalToolbar::before, #TabsToolbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    appearance: auto !important;
+    -moz-default-appearance: -moz-sidebar !important;
+  }
+}
