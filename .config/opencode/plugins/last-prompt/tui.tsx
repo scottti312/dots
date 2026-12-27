@@ -1,6 +1,10 @@
-/** Pins the prompt you are reading under to the top of the window: the latest one at the bottom, earlier ones as you scroll up. */
+/**
+ * The top of the window: Claude usage (usage.tsx), then the prompt you are reading under, which is the latest one at
+ * the bottom and earlier ones as you scroll up. Both live here so only one thing pushes the chat down.
+ */
 import { Plugin, usePlugin } from "@opencode/plugin/tui"
 import { createEffect, createMemo, createSignal, on, onCleanup, Show } from "solid-js"
+import { createUsage, UsageBar } from "./usage"
 
 // The bar always takes this many lines, so the chat doesn't jump when the prompt changes.
 const LINES = 2
@@ -20,8 +24,9 @@ function findTranscript(root: any) {
   }
 }
 
-function CurrentPrompt() {
+function TopBars() {
   const context = usePlugin()
+  const usage = createUsage()
   const [host, setHost] = createSignal<any>()
   // The message at the top of the screen, or undefined when at the bottom of the chat.
   const [topID, setTopID] = createSignal<string>()
@@ -86,10 +91,10 @@ function CurrentPrompt() {
     setTopID(current)
   }, POLL_MS)
 
-  // The bar floats over the top, so push the conversation down by its height.
+  // The bars float over the top, so push the conversation down by their height.
   createEffect(() => {
     const box = host()
-    if (box) box.paddingTop = prompt() ? LINES : 0
+    if (box) box.paddingTop = usage.rows() + (prompt() ? LINES : 0)
   })
   onCleanup(() => {
     clearInterval(timer)
@@ -98,11 +103,15 @@ function CurrentPrompt() {
   })
 
   return (
+    <>
+    <box ref={(anchor: any) => queueMicrotask(() => setHost(anchor.parent))} position="absolute" width={0} height={0} />
+    <Show when={usage.rows()}>
+      <UsageBar limits={usage.limits()} />
+    </Show>
     <Show when={prompt()}>
       <box
-        ref={(bar: any) => queueMicrotask(() => setHost(bar.parent))}
         position="absolute"
-        top={0}
+        top={usage.rows()}
         left={0}
         right={0}
         height={LINES}
@@ -117,12 +126,13 @@ function CurrentPrompt() {
         </text>
       </box>
     </Show>
+    </>
   )
 }
 
 export default Plugin.define({
   id: "local.last-prompt",
   setup(context) {
-    return context.ui.slot({ append: "app", render: () => <CurrentPrompt /> })
+    return context.ui.slot({ append: "app", render: () => <TopBars /> })
   },
 })
