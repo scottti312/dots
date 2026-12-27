@@ -1,0 +1,47 @@
+{
+  "keybinds": {
+    "session.message.user.previous": "<leader>k,super+alt+[",
+    "session.message.user.next": "<leader>j,super+alt+]",
+    "session.tab.next": "ctrl+alt+tab,<leader>],alt+down",
+    "session.tab.previous": "ctrl+alt+shift+tab,<leader>[,alt+up",
+    "session.tab.close": "ctrl+alt+w,<leader>w",
+    "session.new": "ctrl+alt+t,<leader>n",
+    "input.word.forward": "alt+right,ctrl+right",
+    "input.word.backward": "alt+left,ctrl+left",
+    "input.select.word.forward": "alt+shift+right",
+    "input.select.word.backward": "alt+shift+left",
+    "input.delete.word.forward": "alt+delete,ctrl+delete",
+    "input.visual.line.home": "none",
+    "input.visual.line.end": "none",
+    "input.select.visual.line.home": "none",
+    "input.select.visual.line.end": "none"
+  },
+  "theme": {
+    "name": "cursor-bright",
+    "mode": "system"
+  },
+  "session": {
+    "thinking": "show",
+    "sidebar": "hide",
+    "scrollbar": true,
+    "markdown": "rendered",
+    "verbosity": "medium",
+    "image_preview": false,
+    "tps": true,
+    "permissions": "prompt",
+    "submit_scroll": "bottom"
+  },
+  "tabs": {
+    "mode": "off",
+    "scope": "cwd",
+    "indicators": "status"
+  },
+  "animations": true,
+  "attention": {
+    "notifications": true,
+    "sound": false
+  },
+  "terminal": {
+    "title": true
+  }
+}

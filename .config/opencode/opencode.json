@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "tools": {
+    "websearch": true,
+  },
+  "permission": {
+    "webfetch": "allow",
+    "bash": {
+      "*": "allow",
+      "npm install*": "ask",
+      "npm i*": "ask",
+      "pip install*": "ask",
+      "brew install*": "ask",
+      "rm *": "ask"
+    }
+  }
+}
