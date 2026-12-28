@@ -1,0 +1,87 @@
+/* Windows 11 Firefox config, adapted from ../userChrome.css (macOS) */
+
+/* Order: nav-bar → bookmarks → tabs */
+#nav-bar         { order: 1 !important; }
+#PersonalToolbar { order: 2 !important; }
+#TabsToolbar     { order: 3 !important; }
+
+/* Window buttons: use the nav-bar's set (top-right), hide the tab bar's */
+:root[customtitlebar] #navigator-toolbox > #nav-bar > .titlebar-buttonbox-container {
+  display: flex !important;
+}
+#TabsToolbar > .titlebar-buttonbox-container,
+.titlebar-spacer[type="pre-tabs"],
+.titlebar-spacer[type="post-tabs"] { display: none !important; }
+
+/* Menu bar permanently enabled: it already has window buttons */
+:root[customtitlebar]:not([inFullscreen]) #toolbar-menubar:not([autohide], [collapsed]) ~ #nav-bar > .titlebar-buttonbox-container {
+  display: none !important;
+}
+
+#sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] #sidebar-header {
+  display: none;
+}
+
+/* Bookmarks toolbar: more breathing room around the bar */
+#PersonalToolbar {
+  padding: 4px 5px !important;
+}
+
+/* A little more space between bookmark items */
+#PlacesToolbarItems > .bookmark-item {
+  padding-inline: 6px !important;
+}
+
+/* Center bookmarks; "safe" keeps the first ones visible on overflow */
+#PlacesToolbarItems {
+  justify-content: safe center !important;
+}
+
+/* Frosted glass (Windows 11 acrylic backdrop) */
+@media (-moz-windows-mica) {
+  /* body paints the solid colour behind the toolbars, so clear it too */
+  :root, body, body:-moz-window-inactive, #navigator-toolbox {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  #nav-bar, #PersonalToolbar {
+    background-color: transparent !important;
+  }
+
+  /* Tint behind the bars: higher = less see-through */
+  body, body:-moz-window-inactive {
+    background-color: light-dark(rgb(255 255 255 / 0.2), rgb(0 0 0 / 0.2)) !important;
+  }
+
+  /* Unfocused window: same see-through layers, just dimmed */
+  body:-moz-window-inactive {
+    background-color: light-dark(rgb(200 200 200 / 0.3), rgb(0 0 0 / 0.4)) !important;
+  }
+  #navigator-toolbox:-moz-window-inactive > toolbar {
+    opacity: 0.6;
+  }
+
+  /* Border around the toolbar area; raise the last number to make it stronger */
+  #navigator-toolbox {
+    border: 1px solid light-dark(rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.22)) !important;
+    border-radius: 8px 8px 0 0;
+  }
+  :root:not([sizemode="normal"]) #navigator-toolbox {
+    border-radius: 0;
+  }
+
+  /* Darker tab strip with a shadow cast by the toolbars above */
+  #TabsToolbar {
+    background-color: rgb(0 0 0 / 0.2) !important;
+    box-shadow: inset 0 8px 12px -8px rgb(0 0 0 / 0.3) !important;
+  }
+
+  .tab-background {
+    background-color: rgb(255 255 255 / 0.08) !important;
+  }
+
+  .tab-background:is([selected], [multiselected]) {
+    background-color: rgb(255 255 255 / 0.2) !important;
+  }
+}
