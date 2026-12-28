@@ -1,4 +1,4 @@
-/* Windows 11 Firefox config, adapted from ../userChrome.css (macOS) */
+/* Windows 11 Firefox config, adapted from ../macos/userChrome.css (macOS) */
 
 /* Order: nav-bar → bookmarks → tabs */
 #nav-bar         { order: 1 !important; }

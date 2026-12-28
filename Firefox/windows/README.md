@@ -1,6 +1,6 @@
 # Firefox (Windows 11)
 
-Windows version of the macOS `../userChrome.css`, written for Firefox 162.
+Windows version of the [macOS config](../macos), written for Firefox 162.
 
 ## Install
 

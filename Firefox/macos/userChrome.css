@@ -1,3 +1,5 @@
+/* macOS Firefox config */
+
 /* Order: nav-bar → bookmarks → tabs */
 #nav-bar        { order: 1 !important; -moz-box-ordinal-group: 1 !important; }
 #PersonalToolbar{ order: 2 !important; -moz-box-ordinal-group: 2 !important; }

@@ -1,3 +1,0 @@
-cfdisk - partition manager
-xset r rate 250 50 - keyboard repeat rate
-lf - file manager

@@ -1,2 +1,7 @@
 # Desktop settings dump: holds hardware addresses and paths
 .config/dconf/
+
+# Backups and generated files
+*.bak
+*_backup.*
+packer_compiled.lua
