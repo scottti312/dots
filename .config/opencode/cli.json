@@ -1,4 +1,7 @@
 {
+  "prompt": {
+    "image_preview": true
+  },
   "keybinds": {
     "session.message.user.previous": "<leader>k,super+alt+[",
     "session.message.user.next": "<leader>j,super+alt+]",
@@ -26,7 +29,7 @@
     "scrollbar": true,
     "markdown": "rendered",
     "verbosity": "medium",
-    "image_preview": false,
+    "image_preview": true,
     "tps": true,
     "permissions": "prompt",
     "submit_scroll": "bottom"
@@ -37,6 +40,9 @@
     "indicators": "status"
   },
   "animations": true,
+  "plugins": [
+    "/Users/scott/.config/opencode/cli-plugins/macos-completion"
+  ],
   "attention": {
     "notifications": true,
     "sound": false

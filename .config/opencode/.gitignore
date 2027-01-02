@@ -1,3 +1,5 @@
 # Holds the server password
 service.json
 node_modules/
+package-lock.json
+*.bak-before-*

@@ -1,0 +1,7 @@
+{
+  "name": "local.macos-completion",
+  "type": "module",
+  "exports": {
+    "./tui": "./tui.js"
+  }
+}

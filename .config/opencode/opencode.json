@@ -11,6 +11,14 @@
       "npm i*": "ask",
       "pip install*": "ask",
       "brew install*": "ask",
+      "brew upgrade*": "ask",
+      "pnpm add*": "ask",
+      "bun add*": "ask",
+      "yarn add*": "ask",
+      "uv add*": "ask",
+      "git push*": "ask",
+      "git reset --hard*": "ask",
+      "git rebase*": "ask",
       "rm *": "ask"
     }
   }
